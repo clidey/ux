@@ -362,6 +362,8 @@ const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(
       const arr = new Array(rowCount + 1)
       arr[0] = 0
       for (let i = 0; i < rowCount; i++) {
+        // Reads the measured-heights cache on purpose; the memo's deps rerun it.
+        // oxlint-disable-next-line react/refs
         arr[i + 1] = arr[i] + getEstimatedRowHeight(i)
       }
       return arr

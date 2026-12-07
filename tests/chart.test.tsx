@@ -7,6 +7,9 @@ import * as React from 'react';
 beforeAll(() => {
     Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {configurable: true, value: 400});
     Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {configurable: true, value: 300});
+    // recharts >= 3.11.3 measures ResponsiveContainer with clientWidth/clientHeight.
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {configurable: true, value: 400});
+    Object.defineProperty(HTMLElement.prototype, 'clientHeight', {configurable: true, value: 300});
     vi.stubGlobal('ResizeObserver', class {
         callback: ResizeObserverCallback;
         constructor(cb: ResizeObserverCallback) { this.callback = cb; }
