@@ -35,7 +35,9 @@ try {
     for (const id of Object.keys(registry)) {
       const route = `components/${id}`;
       try {
-        const response = await page.goto(new URL(route + '/', base).href, {waitUntil: 'domcontentloaded'});
+        // Wait for stylesheets: on a cold cache the first page can be measured
+        // before the demo CSS applies, reading 0 padding.
+        const response = await page.goto(new URL(route + '/', base).href, {waitUntil: 'load'});
         assert.equal(response.status(), 200);
         const preview = page.locator('[data-dory-preview]').first();
         await preview.waitFor();
