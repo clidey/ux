@@ -1,4 +1,4 @@
-FROM node:26.12.1-alpine AS builder
+FROM node:26.14.0-alpine AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY docs/package.json docs/
@@ -12,7 +12,7 @@ RUN pnpm build
 # docs/dory.json sets basePath "/docs", so the build is already rooted there.
 RUN pnpm docs:build
 
-FROM nginx/nginx-unprivileged:1.31.9-alpine
+FROM nginx/nginx-unprivileged:1.31.10-alpine
 USER root
 RUN rm /etc/nginx/conf.d/default.conf
 COPY k8s/config/nginx-default.conf /etc/nginx/nginx.conf
