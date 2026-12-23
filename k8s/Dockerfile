@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine AS builder
+FROM node:26.15.0-alpine AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY docs/package.json docs/
