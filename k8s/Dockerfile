@@ -9,8 +9,10 @@ COPY . .
 RUN pnpm build
 # The docs build uses the Dory version pinned in docs/package.json and documents
 # the library built from this source, not a published @clidey/ux.
-# docs/dory.json sets basePath "/docs", so the build is already rooted there.
-RUN pnpm docs:build
+# docs/dory.json is set up for GitHub Pages (clidey.github.io, basePath "/ux");
+# this image serves the docs at ux.clidey.com/docs, so build them for that.
+RUN node -e "const f='docs/dory.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f,'utf8'));c.url='https://ux.clidey.com';c.basePath='/docs';fs.writeFileSync(f,JSON.stringify(c,null,2)+'\n')" \
+    && pnpm docs:build
 
 FROM nginx/nginx-unprivileged:1.31.10-alpine
 USER root
